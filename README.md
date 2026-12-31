@@ -1,21 +1,32 @@
-# Monte Carlo stock simulator
+# Portfolio risk simulator (Monte Carlo)
 
-Simulates thousands of possible price paths and measures downside risk.
+How much could a set of stocks lose, and can that estimate be trusted?
+
+![tests](https://github.com/hisir-sys/monte-carlo-stock-simulater/actions/workflows/tests.yml/badge.svg)
+
+## Features
+- Web dashboard: pick stocks (e.g. `TCS.NS`, `AAPL`), shares and time horizon
+- Correlated multi-stock simulation (Cholesky decomposition)
+- VaR and CVaR
+- Walk-forward backtest of three 1-day VaR methods with the Kupiec test
+- Single-stock comparison of GBM and block bootstrap
+- A small neural network written from scratch in NumPy
 
 ## Run
     pip install -r requirements.txt
-    python sim.py                      # demo (synthetic) data
-    python sim.py --csv prices.csv     # CSV with a Close column, oldest first
+    streamlit run app.py               # dashboard
+    python backtest.py --ticker AAPL   # test the risk estimate
+    python sim.py                      # single stock, demo data
+    python nn.py                       # neural network experiment
     python -m pytest
 
 ## Method
-- GBM: ln(S[t+1]/S[t]) = (mu - sigma^2/2)dt + sigma*sqrt(dt)*Z
-- Block bootstrap: resamples 5-day blocks of real returns
-- VaR 95: the loss exceeded in 5% of paths. CVaR 95: average loss in that worst 5%
+| Part | How |
+|---|---|
+| Portfolio | Daily log returns drawn from a multivariate normal fitted to history; buy and hold |
+| Backtest | Each day's VaR uses only the previous 250 days |
+| Kupiec test | Checks whether the number of breaches matches the promised 5% |
 
 ## Limits
-Assumes the future resembles the sample. Drift estimates are very uncertain.
-This is a learning project, not financial advice.
-
-## Also here
-- `python nn.py`: a neural network written from scratch in NumPy
+The portfolio model assumes normal returns, so it can understate extreme losses.
+The past may not resemble the future. A learning project, not financial advice.

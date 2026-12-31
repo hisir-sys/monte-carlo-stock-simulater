@@ -2,8 +2,6 @@
 
 How much could a set of stocks lose, and can that estimate be trusted?
 
-![tests](https://github.com/hisir-sys/monte-carlo-stock-simulater/actions/workflows/tests.yml/badge.svg)
-
 ## Features
 - Web dashboard: pick stocks (e.g. `TCS.NS`, `AAPL`), shares and time horizon
 - Correlated multi-stock simulation (Cholesky decomposition)

@@ -19,4 +19,3 @@ This is a learning project, not financial advice.
 
 ## Also here
 - `python nn.py`: a neural network written from scratch in NumPy
-- [LEARNING.md](LEARNING.md): every concept explained from zero

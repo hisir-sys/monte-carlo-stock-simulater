@@ -12,9 +12,16 @@ def download(tickers, period="3y"):
             raise ValueError(f"no data for {name}; check the symbol")
         s.index = s.index.date  # drop time zones so different markets line up
     prices = pd.DataFrame(frames).sort_index().dropna()
-    if len(prices) < 300:
-        raise ValueError("need at least 300 shared trading days")
+    if len(prices) < 450:
+        raise ValueError("need at least 450 shared trading days")
     return prices
+
+
+def latest(ticker):
+    """Most recent price and previous close. Yahoo data can be delayed."""
+    import yfinance as yf
+    h = yf.Ticker(ticker).history(period="5d")["Close"].dropna()
+    return float(h.iloc[-1]), float(h.iloc[-2])
 
 
 def demo(names=("DEMO_A", "DEMO_B", "DEMO_C"), days=1000, seed=42):

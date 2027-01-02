@@ -4,6 +4,7 @@ How much could a set of stocks lose, and can that estimate be trusted?
 
 ## Features
 - Web dashboard: pick stocks (e.g. `TCS.NS`, `AAPL`), shares and time horizon
+- Animated simulations, stock comparison, history replay and near-live prices (Yahoo, may be delayed)
 - Correlated multi-stock simulation (Cholesky decomposition)
 - VaR and CVaR
 - Walk-forward backtest of three 1-day VaR methods with the Kupiec test

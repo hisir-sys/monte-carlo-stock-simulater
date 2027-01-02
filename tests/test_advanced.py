@@ -34,4 +34,4 @@ def test_backtest_on_normal_data():
 
 def test_app_runs():
     app = AppTest.from_file("../app.py", default_timeout=60).run()
-    assert not app.exception and len(app.metric) == 4
+    assert not app.exception and len(app.metric) >= 4

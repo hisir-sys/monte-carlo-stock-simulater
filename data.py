@@ -32,3 +32,9 @@ def demo(names=("DEMO_A", "DEMO_B", "DEMO_C"), days=1000, seed=42):
     own = rng.standard_t(4, (days, n))
     r = 0.0004 + 0.008 * (0.6 * market + 0.8 * own) / np.sqrt(2)
     return pd.DataFrame(100 * np.exp(np.cumsum(r, axis=0)), columns=list(names))
+
+
+def intraday(ticker):
+    """Today's prices in 5-minute steps (may be delayed)."""
+    import yfinance as yf
+    return yf.Ticker(ticker).history(period="1d", interval="5m")["Close"].dropna()

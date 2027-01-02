@@ -46,3 +46,30 @@ def fan(values, actual=None, step=6):
                              yaxis=dict(range=[bottom, top]),
                              updatemenus=[dict(type="buttons", buttons=[play], x=0, y=1.15,
                                                bgcolor="#ffffff", font=dict(color="#111111"))])
+
+
+def area(series, title):
+    colour = "#22d3a5" if series.iloc[-1] >= series.iloc[0] else "#ff5c6c"
+    fig = go.Figure(go.Scatter(x=series.index, y=series, fill="tozeroy", line=dict(color=colour)))
+    pad = (series.max() - series.min()) * 0.1
+    return fig.update_layout(title=title, yaxis=dict(range=[series.min() - pad, series.max() + pad]))
+
+
+def drawdown(value):
+    """How far below its highest point so far the portfolio was, in percent."""
+    fall = (value / value.cummax() - 1) * 100
+    fig = go.Figure(go.Scatter(x=fall.index, y=fall, fill="tozeroy", line=dict(color="#ff5c6c")))
+    return fig.update_layout(title="Fall from previous peak (%)")
+
+
+def outcomes(end, invested, limit):
+    fig = go.Figure(go.Histogram(x=end, nbinsx=70, marker_color="#4aa8ff"))
+    fig.add_vline(x=invested, line_dash="dash", line_color="#ffc233", annotation_text="invested")
+    fig.add_vline(x=limit, line_color="#ff5c6c", annotation_text="worst 5%")
+    return fig.update_layout(title="Where the futures ended")
+
+
+def heatmap(corr):
+    fig = go.Figure(go.Heatmap(z=corr.values, x=list(corr.columns), y=list(corr.index), zmin=-1, zmax=1,
+                               colorscale="RdBu_r", text=corr.round(2).values, texttemplate="%{text}"))
+    return fig.update_layout(title="How the stocks move together")

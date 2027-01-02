@@ -44,4 +44,5 @@ def fan(values, actual=None, step=6):
     bottom = min(np.percentile(values, 1), np.inf if actual is None else actual.min())
     return fig.update_layout(height=520, xaxis=dict(range=[0, days], title="trading days"),
                              yaxis=dict(range=[bottom, top]),
-                             updatemenus=[dict(type="buttons", buttons=[play], x=0, y=1.15)])
+                             updatemenus=[dict(type="buttons", buttons=[play], x=0, y=1.15,
+                                               bgcolor="#ffffff", font=dict(color="#111111"))])
